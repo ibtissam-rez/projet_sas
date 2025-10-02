@@ -110,36 +110,30 @@ int main()
 
             } while (choixProduit != 0);
             break;
-        case 4:
-        do{
-        printf("     Effectuer un achat (non implemente pour l instant   )\n");
-              printf("1. Affichage catalogue\n");
-                printf("2. sasie le produits \n");
-                printf("3. verification de solde)\n");
-                printf("4. mis ajour de(stock/prix)\n");
-                printf("5. confirmation\n");
-                printf("0. Retour au menu principal\n");
-        switch (choixAchat)
-        {
-        case 1:
-        AfficherCatalogue();break;
-        case 2:
-        verificationSolde(idProduit, quantite);break;
-        case 3:
-        verificationSolde(idProduit, quantite);break;
-        case 4:
-       misAjour(idProduit, quantite);
-       break;
-         case 5:
-        confirmation( idProduit, quantite);break;
-        case 0:
-        printf("Retour au menu principal\n");
-        default:
-        printf("Choix invalide.\n");
-        }
+        case 4:  
+    do {
+        printf("\n--- Effectuer un achat ---\n");
+        printf("1. Afficher catalogue\n");
+        printf("2. Saisir produit\n");
+        printf("3. Vérification solde\n");
+        printf("4. Mise à jour\n");
+        printf("5. Confirmation\n");
+        printf("0. Retour au menu principal\n");
+        printf("Votre choix: ");
+        scanf("%d", &choixAchat);
 
-        }while(choixAchat!=0);
-        break;
+        switch (choixAchat) {
+            case 1: AfficherCatalogue(); break;
+            case 2: saiseProduits(); break;
+            case 3: verificationSolde(idProduit, quantite); break;
+            case 4: miseAjour(idProduit, quantite); break;
+            case 5: confirmation(idProduit, quantite); break;
+            case 0: printf("Retourn"); break;
+            default: printf("Choix invalide\n");
+        }
+    } while (choixAchat != 0);
+    break;
+
         case 5:
             printf("Mes statistiques (non implemente pour l instant)\n");
             break;
